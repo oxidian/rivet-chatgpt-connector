@@ -89,6 +89,10 @@
         "commerce": false
       },
       "publication": {
+        "countries": [
+          "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+          "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB"
+        ],
         "release_notes": "First release: read bids, search tender documents, the content library and team CVs, export, and suggest edits and comments."
       }
     }
