@@ -33,7 +33,9 @@
           "List my bids in Rivet.",
           "Summarise the requirements of my most recent bid and list the ones its draft does not cover yet.",
           "Which of our team's CVs mention [skill] experience?"
-        ]
+        ],
+        "composerIcon": "./assets/composer-icon.svg",
+        "logo": "./assets/logo.svg"
       },
       "review": {
         "test_cases": {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 20 20" fill="none">
+  <title>Rivet</title>
+  <defs>
+    <linearGradient id="rivet" x1="0" y1="9.8726" x2="18.3778" y2="9.8726" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c31e6b"/>
+      <stop offset="0.99" stop-color="#f24141"/>
+    </linearGradient>
+  </defs>
+  <path transform="translate(0.8111 0.12745)" d="M0.509128 7.28139L9.16398 0.302497C9.66241 -0.105345 10.3757 -0.0962939 10.8741 0.302497L17.873 5.97624C18.3256 6.34784 18.4987 6.96417 18.2902 7.50796L15.0222 16.3086C14.8574 16.7527 14.4778 17.0699 14.0253 17.1696L1.87513 19.7165C1.04302 19.8887 0.254696 19.2633 0.235926 18.4113L0.000263999 8.369C-0.00807803 7.94302 0.181703 7.54423 0.509128 7.27232V7.28139Z" fill="url(#rivet)"/>
+</svg>
