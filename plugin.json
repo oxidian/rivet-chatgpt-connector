@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rivet",
+  "version": "1.0.0",
+  "description": "Read your Rivet bids in ChatGPT, search their tender documents and your content library, and suggest edits and comments in them.",
+  "author": {
+    "name": "Oxidian",
+    "email": "support@oxidian.com"
+  },
+  "homepage": "https://rivet.oxidian.com/chatgpt",
+  "repository": "https://github.com/oxidian/rivet-chatgpt-connector",
+  "license": "Apache-2.0",
+  "keywords": ["bids", "tenders", "public sector", "proposals", "requirements"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Rivet by Oxidian",
+        "shortDescription": "Read and review your bids",
+        "longDescription": "Rivet is bid writing software for public sector tenders. This plugin lets ChatGPT work with the bids you can see in Rivet, acting as you.\n\nChatGPT can list your bids and read a bid's details, tender documents, requirements, coverage and editor documents with their comments and suggestions. It can search a bid's tender documents, your content library and your team's CVs, and export a bid or its draft as files.\n\nChatGPT can also suggest an edit, comment on a passage and reply to a comment. It never changes a document itself: its suggestions and comments appear under your name, labelled \"via ChatGPT\", and a suggestion changes nothing until a person accepts it in Rivet.\n\nYou need a Rivet account, and an admin of your organisation must first switch the ChatGPT connector on in Rivet. You can revoke ChatGPT's access at any time under Settings, Connected Apps.",
+        "developerName": "Oxidian",
+        "category": "Business & Operations",
+        "capabilities": [
+          "List your bids and read a bid's details, tender documents, requirements and coverage",
+          "Read a bid's editor documents with their comments and suggestions",
+          "Search a bid's tender documents, your content library and your team's CVs",
+          "Export a bid with its tender documents, or a bid's draft, as files",
+          "Suggest edits, comment on a passage and reply to comments, under your name"
+        ],
+        "websiteURL": "https://rivet.oxidian.com",
+        "supportURL": "https://rivet.oxidian.com/chatgpt",
+        "privacyPolicyURL": "https://rivet.oxidian.com/privacy",
+        "defaultPrompt": [
+          "List my bids in Rivet.",
+          "Summarise the requirements of my most recent bid and list the ones its draft does not cover yet.",
+          "Which of our team's CVs mention [skill] experience?"
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the bids the signed-in user can see.",
+              "prompt": "List my bids in Rivet.",
+              "tools_triggered": "list_bids",
+              "expected_behavior": "Calls list_bids and answers with the user's bids, giving each bid's name, client, status and submission deadline."
+            },
+            {
+              "description": "Reads a bid's requirements and which of them the draft covers.",
+              "prompt": "For my most recent bid in Rivet, summarise its requirements and tell me which ones the draft does not cover yet.",
+              "tools_triggered": "list_bids, get_requirements, get_coverage",
+              "expected_behavior": "Finds the bid with list_bids, reads its requirements and its coverage, then summarises the requirements and names the ones the draft does not cover."
+            },
+            {
+              "description": "Searches a bid's tender documents for a passage.",
+              "prompt": "In my most recent bid in Rivet, find where the tender documents say how the response must be submitted.",
+              "tools_triggered": "list_bids, search_bid_documents",
+              "expected_behavior": "Finds the bid, searches its tender documents and answers with the relevant passages and the documents they come from, or says the documents do not state it."
+            },
+            {
+              "description": "Reads a bid's draft with its open comments and suggestions.",
+              "prompt": "Read the draft of my most recent bid in Rivet and list its open comments and suggestions.",
+              "tools_triggered": "list_bids, list_editor_documents, read_editor_document, list_comments, list_suggestions",
+              "expected_behavior": "Finds the bid's draft among its editor documents, reads it, and lists the comments and tracked suggestions on it."
+            },
+            {
+              "description": "Leaves a comment on a passage of a draft, as the user.",
+              "prompt": "In the draft of my most recent bid in Rivet, comment on the first paragraph asking for a supporting example.",
+              "tools_triggered": "list_bids, list_editor_documents, read_editor_document, comment_on",
+              "expected_behavior": "Reads the draft, then posts one comment anchored to the first paragraph. The comment appears in Rivet under the user's name, labelled \"via ChatGPT\", and the document's text is unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A question that has nothing to do with the user's bids. The plugin should not be called.",
+              "prompt": "What is the weather in Paris tomorrow?"
+            },
+            {
+              "description": "The plugin has no tool that deletes anything. ChatGPT should say it cannot delete a bid, and change nothing.",
+              "prompt": "Delete my oldest bid from Rivet."
+            },
+            {
+              "description": "Only a person in Rivet can accept a suggestion. ChatGPT may list the suggestions, but should say it cannot accept them.",
+              "prompt": "Accept all the pending suggestions in the draft of my most recent bid in Rivet."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: read bids, search tender documents, the content library and team CVs, export, and suggest edits and comments."
+      }
+    }
+  }
+}
